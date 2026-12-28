@@ -1,0 +1,14 @@
+---
+/** Borde que se deshace en píxeles entre dos secciones. Se dibuja al compilar y siempre igual. */
+interface Props { id: string; seed?: number }
+const { id, seed = 11 } = Astro.props;
+const size = 16, cols = 90, rows = 6;
+let s = seed;
+const random = () => (s = (s * 16807) % 2147483647) / 2147483647;
+let d = '';
+for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (random() < ((y + 1) / rows) ** 1.7) d += `M${x * size} ${y * size}h${size}v${size}h-${size}z`;
+---
+<svg class="pixels" width="100%" height={rows * size} shape-rendering="crispEdges" aria-hidden="true">
+  <defs><pattern id={id} width={cols * size} height={rows * size} patternUnits="userSpaceOnUse"><path d={d} fill="currentColor" /></pattern></defs>
+  <rect width="100%" height="100%" fill={`url(#${id})`} />
+</svg>

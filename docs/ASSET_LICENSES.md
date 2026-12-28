@@ -3,8 +3,9 @@
 | Recurso | Origen |
 |---|---|
 | `public/img/{zombie-panic,pvz,bomberman,biker-mice}-*.webp` | Ilustraciones de Retro Online Hub, creadas con herramientas de generación de imágenes y reducidas para la web. No son capturas ni arte oficial. |
-| `public/img/launcher-*.webp` | Captura real de Retro Online Hub 0.3.0-rc.3 en Windows, sin datos personales. |
+| `public/img/launcher-*.webp` | Captura real de Retro Online Hub 0.3.0-rc.6 en Windows, sin datos personales. |
 | `public/img/compartir-*.jpg`, `public/icons/hub-naranja*` | Marca propia. Se generan con `npm run brand` a partir de `hub-naranja.svg` y de las ilustraciones. |
+| `src/lib/chiptune.ts` (música de fondo) | Composición original para esta web, sintetizada en el navegador. No contiene muestras ni melodías de terceros. |
 
 ## Tipografías
 

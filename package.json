@@ -1,6 +1,6 @@
 {
   "name": "retro-online-hub-web",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "description": "Página de descarga de Retro Online Hub, el launcher para Windows.",

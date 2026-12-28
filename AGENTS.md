@@ -11,6 +11,7 @@ otras descargas salvo que el propietario lo pida.
 | Portada, aviso legal y 404 | `src/views/` (las páginas de `src/pages` solo eligen idioma) |
 | Cabecera, pie, iconos y metadatos | `src/layouts/BaseLayout.astro` |
 | Estilos | `src/styles/global.css` |
+| Efectos de la portada y música | `src/scripts/efectos.ts`, `src/scripts/musica.ts`, `src/lib/chiptune.ts` (la partitura) |
 | Repositorios y enlaces | `src/config/site.ts` |
 | Qué versión se ofrece | `src/lib/launcher.ts` (la más reciente con instalador, aunque sea candidata) |
 | Lectura de GitHub Releases | `src/lib/sync.ts`, `src/lib/releases.ts`, `scripts/sync-releases.ts` |
@@ -30,6 +31,8 @@ Si cambia el diseño, `npm run test:visual` y mira las capturas.
 ## Detalles que muerden
 
 - Los navegadores guardan el icono de la pestaña durante mucho tiempo. Si cambia, usa un **nombre de archivo nuevo** (y actualiza `BaseLayout.astro`, `site.webmanifest` y `scripts/generate-brand.ts`).
+- La música es una composición propia: no la sustituyas por melodías de juegos. Nunca arranca con el teclado, porque taparía a un lector de pantalla.
+- Todo efecto se apaga con `prefers-reduced-motion`, y el contenido se ve entero sin JavaScript.
 - El icono es solo naranja: el propietario no quiere azul en la pestaña.
 - `.slice` usa `clip-path` con la variable `--cut`; el margen negativo entre ilustraciones depende de ella.
 - Los scripts `.ts` se ejecutan con `node` directamente: importa con extensión `.ts` y evita `enum` y `namespace`.

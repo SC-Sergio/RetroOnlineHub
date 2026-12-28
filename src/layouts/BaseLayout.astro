@@ -69,7 +69,13 @@ const alternates = JSON.stringify({ es: url(page, 'es'), en: url(page, 'en') });
         <span>© {new Date().getFullYear()} {site.alias}</span>
       </nav>
     </footer>
+    {page === 'home' && !noindex && (
+      <button class="music" type="button" data-music aria-pressed="false" title={x.music}>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="label">{x.music}</span>
+      </button>
+    )}
     <script>
+      import '../scripts/musica.ts';
       document.querySelector<HTMLAnchorElement>('[data-lang]')?.addEventListener('click', (e) => {
         try { localStorage.setItem('hub-idioma', (e.currentTarget as HTMLElement).dataset.lang!); } catch { /* sin almacenamiento */ }
       });

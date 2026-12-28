@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado del sitio: [SemVer](https://semver.org/lang/es/).
 
+## [3.1.0] — 2026-12-28
+
+### Añadido
+- Música de fondo de 8 bits, original y sintetizada en el navegador: no hay archivos de audio. Empieza
+  con el primer clic, porque los navegadores no permiten antes; se silencia con un botón siempre
+  visible y la web recuerda la elección.
+- Brasas de píxeles en la portada que siguen al ratón, ilustraciones con profundidad y líneas de
+  monitor, secciones que se deshacen en píxeles y un botón de descarga que se hunde al pulsarlo.
+- Con «reducir movimiento» activado en el sistema, la página se queda quieta.
+
+### Cambiado
+- La descarga ofrece Retro Online Hub 0.3.0-rc.6.
+
 ## [3.0.0] — 2026-12-22
 
 La web pasa a ser una sola página: descargar Retro Online Hub.

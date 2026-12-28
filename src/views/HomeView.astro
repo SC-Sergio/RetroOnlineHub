@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Pixels from '../components/Pixels.astro';
 import { textos } from '../i18n/textos.ts';
 import { withBase, type Locale } from '../i18n/utils.ts';
 import { formatMegabytes } from '../lib/format.ts';
@@ -29,6 +30,7 @@ const notes = hub.candidate ? x.notes : x.notesStable;
         </figure>
       ))}
     </div>
+    <canvas class="embers" data-embers aria-hidden="true"></canvas>
     <div class="pitch">
       <h1>{x.h1}</h1>
       <p class="lead">{x.lead}</p>
@@ -45,6 +47,7 @@ const notes = hub.candidate ? x.notes : x.notesStable;
       <p class="phone">{x.onPhone}</p>
       <p class="started" role="status" data-started data-text={x.started} data-link={x.startedLink}></p>
     </div>
+    <Pixels id="px-hero" />
   </section>
 
   <section class="setup" id="instalar" aria-labelledby="t-instalar">
@@ -58,6 +61,7 @@ const notes = hub.candidate ? x.notes : x.notesStable;
       <img class="shot" src={img('launcher-1360.webp')} srcset={`${img('launcher-760.webp')} 760w, ${img('launcher-1360.webp')} 1360w`}
         sizes="(max-width: 899px) 94vw, 56vw" width="1360" height="664" alt={x.shotAlt} loading="lazy" />
     </div>
+    <Pixels id="px-setup" seed={29} />
   </section>
 
   <section class="notes" aria-labelledby="t-notas">
@@ -77,6 +81,7 @@ const notes = hub.candidate ? x.notes : x.notesStable;
   </section>
 </BaseLayout>
 <script>
+  import '../scripts/efectos.ts';
   document.querySelector<HTMLAnchorElement>('[data-download][data-direct]')?.addEventListener('click', () => {
     const p = document.querySelector<HTMLElement>('[data-started]');
     if (!p || p.childNodes.length) return;

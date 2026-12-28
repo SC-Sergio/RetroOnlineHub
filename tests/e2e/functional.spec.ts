@@ -83,3 +83,52 @@ test('teclado: el primer foco salta al contenido', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
 });
+
+test('la música empieza con el primer clic, se silencia y lo recuerda', async ({ page }) => {
+  await page.goto('');
+  const music = page.getByRole('button', { name: 'Música de fondo' });
+  await expect(music).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('Tab');
+  await expect(music, 'el teclado no la enciende').toHaveAttribute('aria-pressed', 'false');
+  await page.locator('h1').click();
+  await expect(music).toHaveAttribute('aria-pressed', 'true');
+  await music.click();
+  await expect(music).toHaveAttribute('aria-pressed', 'false');
+  await page.reload();
+  await page.locator('h1').click();
+  await expect(music, 'quien la silenció no la vuelve a oír').toHaveAttribute('aria-pressed', 'false');
+  await music.click();
+  await expect(music).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('la música suena de verdad y no satura', async ({ page }) => {
+  await page.goto('');
+  await page.evaluate(() => {
+    const real = AudioContext.prototype.createAnalyser;
+    AudioContext.prototype.createAnalyser = function () { const a = real.call(this); (window as unknown as { meter: AnalyserNode }).meter = a; return a; };
+  });
+  await page.getByRole('button', { name: 'Música de fondo' }).click();
+  const peak = await page.evaluate(async () => {
+    const meter = (window as unknown as { meter: AnalyserNode }).meter;
+    let top = 0;
+    for (let i = 0; i < 120; i++) {
+      const d = new Float32Array(meter.fftSize);
+      meter.getFloatTimeDomainData(d);
+      top = Math.max(top, ...d.map(Math.abs));
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    return top;
+  });
+  expect(peak).toBeGreaterThan(0.03);
+  expect(peak).toBeLessThan(0.6);
+});
+
+test('las brasas se mueven, y con «reducir movimiento» no hay ninguna', async ({ page }) => {
+  const lit = () => page.locator('[data-embers]').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0));
+  await page.goto('');
+  await expect.poll(lit).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('');
+  await page.waitForTimeout(600);
+  expect(await lit()).toBe(false);
+});
