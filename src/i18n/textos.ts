@@ -28,11 +28,11 @@ const es = {
   notes: [
     'Cada juego necesita tu propia copia del original. No se incluyen ROM ni juegos comerciales.',
     'Es una versión candidata: ya se puede usar, pero puede tener fallos. Está probada en Windows 11.',
-    'Jugar sin compartir tu IP es experimental y por ahora solo funciona en Zombie Panic Online.',
+    'Para jugar juntos, instalad todos la misma versión. Jugar sin compartir tu IP es experimental y por ahora solo funciona en algunos juegos: la sala te dice en cuáles.',
   ],
   notesStable: [
     'Cada juego necesita tu propia copia del original. No se incluyen ROM ni juegos comerciales.',
-    'Jugar sin compartir tu IP es experimental y por ahora solo funciona en Zombie Panic Online.',
+    'Para jugar juntos, instalad todos la misma versión. Jugar sin compartir tu IP es experimental y por ahora solo funciona en algunos juegos: la sala te dice en cuáles.',
   ],
   verify: 'Comprobar el archivo (SHA-256)',
   verifyText: 'Abre PowerShell en la carpeta de descargas y ejecuta esta orden. El resultado debe ser igual al código.',
@@ -77,11 +77,11 @@ const en: Textos = {
   notes: [
     'Each game needs your own copy of the original. No ROMs or commercial games are included.',
     'This is a release candidate: ready to use, but it may have bugs. It has been tested on Windows 11.',
-    'Playing without sharing your IP is experimental and for now only works in Zombie Panic Online.',
+    'To play together, everyone should install the same version. Playing without sharing your IP is experimental and for now only works in some games: the room tells you which ones.',
   ],
   notesStable: [
     'Each game needs your own copy of the original. No ROMs or commercial games are included.',
-    'Playing without sharing your IP is experimental and for now only works in Zombie Panic Online.',
+    'To play together, everyone should install the same version. Playing without sharing your IP is experimental and for now only works in some games: the room tells you which ones.',
   ],
   verify: 'Check the file (SHA-256)',
   verifyText: 'Open PowerShell in your downloads folder and run this command. The result must match the code.',

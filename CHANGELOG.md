@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado del sitio: [SemVer](https://semver.org/lang/es/).
 
+## [3.1.1] — 2026-12-29
+
+### Cambiado
+- La descarga ofrece Retro Online Hub 0.3.0-rc.7.
+- «Antes de jugar» pide que todos instalen la misma versión y ya no dice que solo Zombie Panic Online
+  juega sin compartir la IP: la sala indica en qué juegos se puede.
+
 ## [3.1.0] — 2026-12-28
 
 ### Añadido
